@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+build/
+coverage/
+.clipforge-data/
+.env*
+!.env.example
+*.tsbuildinfo
+*.log
+__pycache__/
+.venv/
+venv/

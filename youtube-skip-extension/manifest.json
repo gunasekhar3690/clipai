@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Auto Skip Helper",
+  "version": "1.0.0",
+  "description": "Automatically clicks YouTube's visible Skip Ad button whenever it becomes clickable during continuous playback.",
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://m.youtube.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
