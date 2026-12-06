@@ -1,0 +1,1 @@
+ALTER TABLE public.worker_jobs ENABLE ROW LEVEL SECURITY;

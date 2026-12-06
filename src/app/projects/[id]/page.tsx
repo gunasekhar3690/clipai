@@ -28,6 +28,7 @@ import { YouTubeClipPlayer } from "@/components/video/youtube-player";
 import { SocialPostBox } from "@/components/social/social-post-box";
 import { resolveVideoSource, type ResolvedVideoSource } from "@/lib/video-source";
 import { groupWordsIntoCues } from "@/lib/subtitles";
+import { readVideoUploadResponse } from "@/lib/upload-client";
 import { formatTime } from "@/lib/utils";
 import type { AspectRatio, Clip, Project, Transcript, VideoAsset } from "@/types";
 
@@ -283,15 +284,7 @@ export default function ProjectClipsDashboardPage() {
       const form = new FormData();
       form.append("file", file);
       const upRes = await fetch("/api/upload", { method: "POST", body: form });
-      const upData = (await upRes.json()) as {
-        playbackUrl?: string;
-        fileName?: string;
-        sizeBytes?: number;
-        error?: string;
-      };
-      if (!upRes.ok || !upData.playbackUrl) {
-        throw new Error(upData.error || "Upload failed");
-      }
+      const upData = await readVideoUploadResponse(upRes);
       const patchRes = await fetch(`/api/projects/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },

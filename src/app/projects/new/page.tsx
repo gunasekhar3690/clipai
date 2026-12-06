@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input, Switch, Textarea } from "@/components/ui/input";
+import { readVideoUploadResponse } from "@/lib/upload-client";
 import type { AspectRatio, CaptionPreset, PlatformTarget } from "@/types";
 
 function NewProjectFormInner() {
@@ -64,15 +65,7 @@ function NewProjectFormInner() {
       const form = new FormData();
       form.append("file", file);
       const res = await fetch("/api/upload", { method: "POST", body: form });
-      const data = (await res.json()) as {
-        fileName?: string;
-        playbackUrl?: string;
-        sizeBytes?: number;
-        error?: string;
-      };
-      if (!res.ok || !data.playbackUrl) {
-        throw new Error(data.error || "Upload failed");
-      }
+      const data = await readVideoUploadResponse(res);
       // Probe real video duration & dimensions in-browser
       const meta = await new Promise<{ duration?: number; width?: number; height?: number }>((resolve) => {
         const tempUrl = URL.createObjectURL(file);
